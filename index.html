@@ -162,6 +162,7 @@ main.wrap{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(sa
           <li><b>Ombro esquerdo e cotovelos:</b> abdução do ombro 22% mais fraca; epicondilite lateral e medial.</li>
         </ul>
         <p><b>Recado do Dr. Lindomar (19/11):</b> sem agachamento e sem leg press, e nada de equilíbrio numa perna por pelo menos 4 semanas. Até a semana 4, o que era em pé numa perna virou sentado, deitado ou com as duas pernas; volta na semana 5, com a mão apoiada. O equilíbrio, só quando ele liberar.</p>
+        <p><b>Mudanças de 02/12:</b> treino só de manhã; terça só natação, e a Academia A foi para a segunda, antes do elíptico. Com a dor no quadril direito em 6/10 ao mexer a perna, a isometria de flexão do quadril direito e a flexão de quadril com caneleira estão suspensas até o Dr. Lindomar avaliar. No punho, saíram a isometria e a extensão excêntrica de extensão; a isometria de flexão voltou a 5 × 30–45 s.</p>
         <p class="muted">Cada linha virou uma parte da academia. O plano completo está no documento “Treino sem dor: 8 semanas de reequilíbrio”.</p>
       </div>
       <h2>Semana 8 e reavaliação</h2>
@@ -699,7 +700,6 @@ main.wrap{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(sa
   var ROT = [
     ['ro1','Apertar a bola entre os joelhos','5 × 30 s','Deitado de barriga para cima, joelhos dobrados, bola ou travesseiro entre os joelhos. Força média (5 a 6 de 10), dor até 3/10. Na semana 1, pode ser 3 × 30 s leve.','isometria adutor apertar bola entre os joelhos'],
     ['ro2','Abrir os joelhos contra uma faixa','5 × 30 s','Mesma posição, cinto ou faixa em volta dos joelhos. Empurre para fora sem tirar o quadril do chão.','isometria abdução de quadril faixa deitado'],
-    ['ro3','Isometria de flexão do quadril direito',{0:'3 × 20 s',1:'3 × 20 s',2:'4 × 25 s',3:'5 × 30 s',4:'5 × 30 s',5:'5 × 30 s',6:'5 × 30 s',7:'5 × 30 s',8:'5 × 30 s'},'Sentado, empurre o joelho direito para cima contra as mãos, sem deixar subir. Força leve a média (4 a 5 de 10), dor até 3/10; descanse 1 min entre as séries. Se der câimbra na coxa, pare, alongue com calma e não insista naquele dia. O esquerdo já é 23% mais forte e não precisa.','isometria flexor do quadril sentado'],
     ['ro4','Short foot (arco do pé)',{0:'2 × 6 por pé',1:'2 × 6 por pé',2:'2 × 8 por pé',3:'2 × 10 por pé',4:'2 × 10 por pé',5:'2 × 10 por pé',6:'2 × 10 por pé',7:'2 × 10 por pé',8:'2 × 10 por pé'},'Sentado, descalço e com os pés no chão. Primeiro, ponha o pé na posição com a mão: arco subido e dedos esticados no chão; depois segure sozinho. Pense em encurtar o pé, aproximando a base do dedão do calcanhar; se os dedos dobrarem, é força demais. Comece pelo pé direito. Segure 3 s nas semanas 1 e 2 e 5 s depois.','short foot exercise arco do pé'],
     ['ro6','Alongamento do flexor do quadril esquerdo','2 × 30 s','Afundo com o joelho esquerdo no chão, glúteo contraído e quadril encaixado. Na direita, só se não doer.','alongamento flexor do quadril ajoelhado']
   ];
@@ -722,9 +722,7 @@ main.wrap{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(sa
         ['fa5','Hip thrust com uma perna',['','E 4 × 10 · D 3 × 10','E 2 × 10 · D 2 × 10'],'Com anilha ou halter no quadril. Esquerda primeiro; o quadril não pode cair para o lado.','hip thrust unilateral execução',4],
         ['fa6','Rotação externa de quadril sentado',['E 3 × 15 · D 2 × 15','E 4 × 12 · D 2 × 12','E 2 × 12 · D 2 × 12'],'Joelho a 90°, elástico (ou polia com tornozeleira) puxando o pé para fora; leve o pé para dentro sem mexer a coxa. Faixa do teste: E 7–9,5 kg · D 10,5–14 kg.','rotação externa de quadril sentado elástico'],
         ['fa10','Rotação interna de quadril sentado',['E 3 × 15 · D 2 × 15','E 4 × 12 · D 2 × 12','E 2 × 12 · D 2 × 12'],'Joelho a 90°, elástico (ou polia com tornozeleira) puxando o pé para dentro; leve o pé para fora sem mexer a coxa. A esquerda está 19% mais fraca. Faixa do teste: E 10–13,5 kg · D 12,5–17 kg.','rotação interna de quadril sentado elástico'],
-        ['fa7','Abdução de quadril deitado de lado',{3:'E 3 × 12 · D 2 × 12',4:'E 3 × 15 · D 2 × 15',5:'E 3 × 15 · D 2 × 15',6:'E 3 × 15 · D 2 × 15',7:'E 3 × 15 · D 2 × 15',8:'E 2 × 12 · D 2 × 12'},'Deitado de lado, perna de cima esticada e um pouco para trás, dedos para a frente; sobe sem girar o quadril, com caneleira quando ficar fácil. Da semana 5 em diante, pode ser em pé na polia com tornozeleira e a mão apoiada; faixa do teste na polia: E 10,5–14 kg · D 12,5–16,5 kg. Dor abaixo de 3/10.','abdução de quadril deitado de lado glúteo médio',3],
-        ['fa8','Flexão de quadril sentado com caneleira (direita)',{3:'D 2 × 12',4:'D 3 × 12'},'Sentado na ponta do banco, tronco reto e mãos no banco: suba o joelho direito uns 10 cm, tirando o pé do chão, e desça em 3 s. Comece com 2 a 3 kg de caneleira e suba aos poucos; pare se doer na frente do quadril. Da semana 5, passa a ser em pé.','flexão de quadril sentado caneleira',3,4],
-        ['fa8','Flexão de quadril em pé com caneleira (direita)',{5:'D 3 × 12',6:'D 3 × 12',7:'D 3 × 12',8:'D 2 × 12'},'Mão na parede, suba o joelho direito até a altura do quadril e desça em 3 s. Comece com a carga que usava sentado; pare se doer na frente do quadril.','flexão de quadril em pé caneleira',5,0,1]
+        ['fa7','Abdução de quadril deitado de lado',{3:'E 3 × 12 · D 2 × 12',4:'E 3 × 15 · D 2 × 15',5:'E 3 × 15 · D 2 × 15',6:'E 3 × 15 · D 2 × 15',7:'E 3 × 15 · D 2 × 15',8:'E 2 × 12 · D 2 × 12'},'Deitado de lado, perna de cima esticada e um pouco para trás, dedos para a frente; sobe sem girar o quadril, com caneleira quando ficar fácil. Da semana 5 em diante, pode ser em pé na polia com tornozeleira e a mão apoiada; faixa do teste na polia: E 10,5–14 kg · D 12,5–16,5 kg. Dor abaixo de 3/10.','abdução de quadril deitado de lado glúteo médio',3]
       ]},
       { t:'Panturrilha e tornozelo', items:[
         ['fa9','Panturrilha sentado com uma perna, parado (sóleo)','E 5 × 30–45 s · D 3 × 30–45 s','Na máquina de panturrilha sentado (ou halter sobre o joelho): suba até a metade e segure parado. Use uma carga que dê para segurar 45 s com dor até 3/10; a dor tem que diminuir ao longo das séries. Esquerda primeiro. Da semana 5, volta a subir e descer.','isometria panturrilha sentado sóleo',1,4],
@@ -740,10 +738,10 @@ main.wrap{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(sa
       ]},
       { t:'Posterior', items:[
         ['fc5','Extensão de quadril no banco 45°',['3 × 10','3 × 8','2 × 8'],'Sem pegada, para poupar o cotovelo: costas retas, dobra só no quadril e sobe até alinhar o corpo. Nas semanas 4 a 7, segure uma anilha no peito. Se preferir, stiff com halteres e straps.','extensão de quadril banco 45 graus hiperextensão'],
-        ['fa1','Mesa flexora com uma perna (2ª dose)',['D 3 × 12–15 · E 2 × 12–15','D 3 × 12–15 · E 2 × 12–15'],'Mais leve que na terça, mesma técnica. Nas semanas 4 a 7, 5 a 10% mais carga que nas semanas 1 a 3.','mesa flexora unilateral execução']
+        ['fa1','Mesa flexora com uma perna (2ª dose)',['D 3 × 12–15 · E 2 × 12–15','D 3 × 12–15 · E 2 × 12–15'],'Mais leve que na segunda, mesma técnica. Nas semanas 4 a 7, 5 a 10% mais carga que nas semanas 1 a 3.','mesa flexora unilateral execução']
       ]},
       { t:'Panturrilha e tibial', items:[
-        ['fa9','Panturrilha sentado com uma perna, parado (2ª dose)','E 4 × 30–45 s · D 2 × 30–45 s','Igual à terça: suba até a metade e segure parado, esquerda primeiro. Fica no lugar da panturrilha em pé com uma perna, que volta na semana 5.','isometria panturrilha sentado sóleo',1,4],
+        ['fa9','Panturrilha sentado com uma perna, parado (2ª dose)','E 4 × 30–45 s · D 2 × 30–45 s','Igual à segunda: suba até a metade e segure parado, esquerda primeiro. Fica no lugar da panturrilha em pé com uma perna, que volta na semana 5.','isometria panturrilha sentado sóleo',1,4],
         ['c6','Panturrilha em pé com uma perna','E 3 × 10–12 · D 3 × 10–12','Mão na parede: 3 s sobe, 1 s parado, 3 s desce. Esquerda primeiro. Peso do corpo na semana 5; depois, carga na máquina ou mochila.','panturrilha unilateral em pé execução',5],
         ['fc3','Dorsiflexão com elástico',['D 3 × 15 · E 2 × 15','D 3 × 15 · E 2 × 15'],'Sentado, elástico preso à frente no peito do pé (ou polia baixa com tornozeleira); puxe a ponta do pé para cima. Faixa do teste na D: 10–13 kg; nas semanas 4 a 7, elástico mais forte.','dorsiflexão tornozelo elástico exercício'],
         ['a7','Elevação de tibial na parede','2 × 15','Costas na parede, calcanhares à frente; sobe a ponta dos pés.','tibialis raise exercício'],
@@ -796,9 +794,7 @@ main.wrap{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(sa
     ]}
   };
   var ELBOW2 = { t:'Protocolo do cotovelo', n:'Epicondilite lateral e medial: extensores e flexores do punho. Comece com 1 a 3 kg, dor até 3/10.', items:[
-    ['e5','Isometria de extensão de punho','4 × 30–45 s','Antebraço apoiado na coxa, palma para baixo, punho reto segurando o halter parado','isometria extensão de punho epicondilite lateral'],
-    ['e1','Isometria de flexão de punho','4 × 30–45 s','Mesma posição, palma para cima','isometria flexão de punho epicondilite medial'],
-    ['e6','Extensão de punho excêntrica','3 × 15','Palma para baixo; sobe com ajuda da outra mão e desce sozinho em 3 a 4 s','extensão de punho excêntrica epicondilite lateral'],
+    ['e1','Isometria de flexão de punho','5 × 30–45 s','Antebraço apoiado na coxa, palma para cima, punho reto segurando o halter parado','isometria flexão de punho epicondilite medial'],
     ['e2','Flexão de punho excêntrica','3 × 15','Palma para cima; sobe com ajuda da outra mão e desce sozinho em 3 a 4 s','flexão de punho excêntrica epicondilite medial'],
     ['e3','Pronação e supinação com martelo','3 × 12','Segure o martelo pelo cabo e gire devagar','pronação supinação martelo antebraço exercício']
   ]};
@@ -824,7 +820,7 @@ main.wrap{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(sa
       ['h1','Panturrilha numa perna no degrau','E 3 × 12 · D 3 × 12','Mão na parede; joelho esticado e, depois, dobrado. Esquerda primeiro.','panturrilha unilateral no degrau'],
       ['h2','Elástico no tornozelo','2 × 15 de cada','Inversão e eversão na esquerda, dorsiflexão na direita.','exercícios tornozelo elástico'],
       ['d6','Prancha lateral','E 3 × 30 s · D 2 × 30 s','Esquerda primeiro.','prancha lateral execução'],
-      ['h3','Isometria de punho com uma garrafa cheia','4 × 45 s de cada','Palma para baixo e depois para cima, antebraço apoiado na coxa.','isometria de punho garrafa epicondilite']
+      ['h3','Isometria de flexão de punho com uma garrafa cheia','5 × 45 s','Palma para cima, antebraço apoiado na coxa.','isometria de punho garrafa epicondilite']
     ]}
   ];
   var P2_BIKE = ['40 min fácil (Z2)','45 min fácil','50 min com 3 × 5 min moderado (rec. 3 min)','50 min com 4 × 5 min moderado (rec. 3 min)','45 min fácil','50 min com 3 × 8 min em ritmo sustentado (rec. 4 min)','Teste: 10 min de aquecimento + 20 min no ritmo mais forte que você sustenta','40 min fácil'];
@@ -1028,8 +1024,8 @@ main.wrap{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(sa
   }
   function p2SessionsFor(day, w){
     var n = p2w(w), s = [], fest = n === 5 || n === 6;
-    if (day === 'seg') { if (n === 1 || n === 4 || n >= 8) s.push(testsSession(w)); s.push(eli2Session(w, 'seg')); s.push(rotinaSession(w)); }
-    if (day === 'ter') { s.push(swimSession2(P2_SWIM_TUE, w, n === 4 || n >= 8 ? 'Teste de 750 m' : 'Séries e educativos')); s.push(gym2Session('A', w)); }
+    if (day === 'seg') { if (n === 1 || n === 4 || n >= 8) s.push(testsSession(w)); s.push(gym2Session('A', w)); s.push(eli2Session(w, 'seg')); }
+    if (day === 'ter') { s.push(swimSession2(P2_SWIM_TUE, w, n === 4 || n >= 8 ? 'Teste de 750 m' : 'Séries e educativos')); }
     if (day === 'qua') { s.push(gym2Session('B', w)); s.push(bike2Session(w)); s.push(rotinaSession(w)); }
     if (day === 'qui') {
       if (n >= 8) s.push(reavSession());
