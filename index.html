@@ -34,6 +34,7 @@
 #c1plan[hidden],#p2plan[hidden]{display:none}
 #c1plan>h2,#p2plan>h2{margin-top:calc(var(--spacing) * 2);font-size:var(--text-lg);line-height:var(--text-lg--line-height);font-weight:var(--font-weight-semibold);color:var(--foreground)}
 .cfg-hint{margin:0;font-size:var(--text-xs);color:var(--muted-foreground-2)}
+.tmr-pip{align-self:center;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--layer-line);background:var(--layer);color:inherit;font:inherit;font-size:var(--text-sm);cursor:pointer}.tmr-pip svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}.tmr-pip[aria-pressed=true]{border-color:var(--primary);color:var(--primary)}
 </style>
 <style>
 /* Base para abrir fora do chat (GitHub Pages) */
@@ -352,7 +353,8 @@ main.wrap{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(sa
       <button type="button" class="go" id="tmrGo">Iniciar</button>
       <button type="button" id="tmrSkip">Pular</button>
     </div>
-    <p class="tmr-note">A tela fica ligada enquanto o timer roda, quando o celular permite.</p>
+    <button type="button" class="tmr-pip" id="tmrPip" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="12" width="8" height="6" rx="1"/></svg><span>Timer flutuante</span></button>
+    <p class="tmr-note" id="tmrNote">A tela fica ligada enquanto o timer roda, quando o celular permite.</p>
   </div>
 </div>
 
@@ -1870,7 +1872,7 @@ main.wrap{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(sa
       beep(1320, .15, .3); setTimeout(function(){ beep(1320, .15, .3); }, 200); setTimeout(function(){ beep(1760, .35, .3); }, 400);
       vib([200, 100, 200, 100, 400]); speak('Concluído');
     }
-    tEl('tmrGo').textContent = 'De novo'; setCfgDisabled(false);
+    tEl('tmrGo').textContent = 'De novo'; setCfgDisabled(false); setTimeout(pipSync, 0);
     if (T.opts.onDone) T.opts.onDone();
     var k = T.opts.doneKey;
     if (k && store.get(k) !== '1') { store.set(k, '1'); renderScreen(); }
@@ -1921,7 +1923,7 @@ main.wrap{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(sa
   function resetTimer(){
     stopLoop(); releaseWake(); stopTrack(); clearSavedTimer();
     T.phases = T.opts.build(T.cfg); T.i = 0; T.running = false; T.started = false; T.pausedEl = 0; T.lastBeep = '';
-    setCfgDisabled(false); tEl('tmrGo').textContent = 'Iniciar'; draw();
+    setCfgDisabled(false); tEl('tmrGo').textContent = 'Iniciar'; draw(); if (typeof pipSync === 'function') pipSync();
   }
   function openTimer(o){
     T.opts = o; T.selSet = -1; T.cfg = o.loadCfg ? o.loadCfg() : {};
@@ -1935,7 +1937,7 @@ main.wrap{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(sa
   function closeTimer(){
     T.running = false; T.started = false; stopLoop(); releaseWake(); stopTrack(); clearSavedTimer();
     try { speechSynthesis.cancel(); } catch(e){}
-    tEl('tmr').hidden = true; document.documentElement.style.overflow = '';
+    tEl('tmr').hidden = true; document.documentElement.style.overflow = ''; if (typeof pipStop === 'function') pipStop();
     tEl('tmrClose').textContent = '×'; T.closeArm = 0;
     if (T.opts && T.opts.returnFocus) T.opts.returnFocus.focus();
   }
@@ -1999,15 +2001,91 @@ main.wrap{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(sa
     if (T.i >= T.phases.length) resetTimer();
     if (T.running) {
       T.pausedEl = (Date.now() - T.phaseStart) / 1000; T.running = false; stopLoop(); releaseWake(); pauseTrack();
-      tEl('tmrGo').textContent = 'Continuar'; draw(); saveTimer(); return;
+      tEl('tmrGo').textContent = 'Continuar'; draw(); saveTimer(); pipSync(); return;
     }
     if (!T.started) { T.started = true; setCfgDisabled(true); speak(T.phases[T.i].l); }
     T.phaseStart = Date.now() - T.pausedEl * 1000; T.pausedEl = 0; T.running = true;
     stopLoop(); T.iv = setInterval(tick, 200); requestWake();
     startTrack();
-    tEl('tmrGo').textContent = 'Pausar'; draw(); saveTimer();
+    tEl('tmrGo').textContent = 'Pausar'; draw(); saveTimer(); pipSync();
   }
   tEl('tmrGo').addEventListener('click', toggleRun);
+
+  // Timer flutuante: um vídeo feito de um canvas entra em picture-in-picture e fica por cima dos outros apps.
+  var PIP = { cv:null, vid:null, iv:null, on:false, self:false, col:{} };
+  function pipOk(){ try { return !!(document.pictureInPictureEnabled && HTMLVideoElement.prototype.requestPictureInPicture && HTMLCanvasElement.prototype.captureStream); } catch(e){ return false; } }
+  function pipColor(c){
+    if (PIP.col[c]) return PIP.col[c];
+    var sp = document.createElement('span'); sp.style.color = c; sp.style.display = 'none'; tEl('tmr').appendChild(sp);
+    var r = getComputedStyle(sp).color; sp.remove(); return (PIP.col[c] = r || '#38bdf8');
+  }
+  function pipDraw(){
+    if (!PIP.cv || !T.phases) return;
+    var x = PIP.cv.getContext('2d'), W = PIP.cv.width, H = PIP.cv.height;
+    var done = T.i >= T.phases.length, p = done ? null : T.phases[T.i];
+    var left = done ? 0 : p.d - curEl(), frac = done ? 1 : Math.max(0, Math.min(1, left / p.d));
+    var col = pipColor(done ? PC.done : PC[p.k]);
+    x.fillStyle = '#0b0c0e'; x.fillRect(0, 0, W, H);
+    var cx = W - H / 2, cy = H / 2, r = H * 0.33;
+    x.lineWidth = 18; x.lineCap = 'round';
+    x.strokeStyle = '#2a2d33'; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.stroke();
+    x.strokeStyle = col; x.beginPath(); x.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); x.stroke();
+    x.fillStyle = '#f5f6f7';
+    if (done) { x.font = '700 64px system-ui,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('✓', cx, cy + 2); }
+    else if (T.running) { x.fillRect(cx - 17, cy - 24, 12, 48); x.fillRect(cx + 5, cy - 24, 12, 48); }
+    else { x.beginPath(); x.moveTo(cx - 14, cy - 26); x.lineTo(cx + 24, cy); x.lineTo(cx - 14, cy + 26); x.closePath(); x.fill(); }
+    x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+    var L = 34, maxW = W - H - L;
+    x.fillStyle = col; x.font = '600 34px system-ui,sans-serif'; x.fillText(done ? 'Concluído' : p.l, L, 78, maxW);
+    x.fillStyle = '#f5f6f7'; x.font = '700 132px system-ui,sans-serif';
+    x.fillText(done ? 'Fim' : (T.running || T.started ? secsTxt(left) : secsTxt(p.d)), L - 4, 208, maxW);
+    x.fillStyle = '#a1a5ad'; x.font = '400 30px system-ui,sans-serif';
+    x.fillText(done ? (T.opts.doneText || '') : (T.running ? (p.sub || '') : 'Pausado' + (p.sub ? ' · ' + p.sub : '')), L, 254, maxW);
+  }
+  function pipSync(){
+    if (!PIP || !PIP.on) return;
+    pipDraw();
+    var want = T.running;
+    PIP.self = true;
+    try { if (want && PIP.vid.paused) PIP.vid.play(); else if (!want && !PIP.vid.paused) PIP.vid.pause(); } catch(e){}
+    setTimeout(function(){ PIP.self = false; }, 300);
+  }
+  function pipBtn(){
+    var b = tEl('tmrPip'); if (!b) return;
+    b.setAttribute('aria-pressed', PIP.on ? 'true' : 'false');
+    b.lastChild.textContent = PIP.on ? 'Fechar o flutuante' : 'Timer flutuante';
+  }
+  function pipStop(){
+    if (PIP.iv) clearInterval(PIP.iv); PIP.iv = null; PIP.on = false; pipBtn();
+    try { if (document.pictureInPictureElement === PIP.vid) document.exitPictureInPicture(); } catch(e){}
+  }
+  function pipStart(){
+    if (!PIP.cv) {
+      PIP.cv = document.createElement('canvas'); PIP.cv.width = 640; PIP.cv.height = 280;
+      PIP.vid = document.createElement('video'); PIP.vid.muted = true; PIP.vid.playsInline = true; PIP.vid.setAttribute('playsinline', '');
+      PIP.vid.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none';
+      document.body.appendChild(PIP.vid);
+      pipDraw(); PIP.vid.srcObject = PIP.cv.captureStream(4);
+      PIP.vid.addEventListener('leavepictureinpicture', function(){ if (PIP.iv) clearInterval(PIP.iv); PIP.iv = null; PIP.on = false; pipBtn(); });
+      PIP.vid.addEventListener('pause', function(){ if (PIP.on && !PIP.self && T.running) toggleRun(); });
+      PIP.vid.addEventListener('play', function(){ if (PIP.on && !PIP.self && !T.running && T.started && T.i < T.phases.length) toggleRun(); });
+    }
+    pipDraw();
+    var go = function(){
+      return PIP.vid.requestPictureInPicture().then(function(){
+        PIP.on = true; pipBtn();
+        if (PIP.iv) clearInterval(PIP.iv); PIP.iv = setInterval(pipDraw, 250);
+        pipSync();
+      });
+    };
+    PIP.self = true;
+    var pr = PIP.vid.play();
+    (pr && pr.then ? pr : Promise.resolve()).then(go).catch(function(){
+      tEl('tmrNote').textContent = 'O celular não deixou abrir o timer flutuante aqui. No site do GitHub, pelo Chrome, ele funciona.';
+    }).then(function(){ setTimeout(function(){ PIP.self = false; }, 300); });
+  }
+  if (pipOk()) tEl('tmrPip').hidden = false;
+  tEl('tmrPip').addEventListener('click', function(){ if (PIP.on) pipStop(); else pipStart(); });
   tEl('tmrSoundHint').addEventListener('click', function(){ ensureAudio(); startTrack(); });
   tEl('tmrSkip').addEventListener('click', function(){
     if (T.i >= T.phases.length) return;
